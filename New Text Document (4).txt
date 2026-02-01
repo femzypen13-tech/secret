@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Love for You</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+            touch-action: manipulation;
+        }
+        
+        /* Container with responsive sizing */
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            text-align: center;
+            padding: 25px 20px;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 10;
+            border: 6px solid #ff6b93;
+            margin: 10px;
+            overflow: hidden;
+        }
+        
+        /* Mobile-specific container adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+                border-width: 4px;
+                margin: 5px;
+            }
+        }
+        
+        h1 {
+            color: #d63384;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+            padding: 0 10px;
+        }
+        
+        .heart-icon {
+            color: #ff4d8d;
+            font-size: 2.2rem;
+            margin: 0 10px 25px;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        .message {
+            font-size: 1.3rem;
+            color: #5a3d5c;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+        
+        /* Buttons container with mobile optimizations */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 35px 0;
+            position: relative;
+            min-height: 160px;
+            width: 100%;
+            overflow: visible;
+        }
+        
+        /* Mobile-specific buttons container */
+        @media (max-width: 768px) {
+            .buttons-container {
+                flex-direction: column;
+                gap: 20px;
+                min-height: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .buttons-container {
+                min-height: 180px;
+                gap: 15px;
+                margin: 25px 0;
+            }
+        }
+        
+        .moving-button {
+            padding: 18px 35px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: not-allowed;
+            position: absolute;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            min-width: 140px;
+            text-align: center;
+        }
+        
+        /* Mobile-specific button sizing */
+        @media (max-width: 768px) {
+            .moving-button {
+                padding: 16px 30px;
+                font-size: 1.5rem;
+                min-width: 130px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .moving-button {
+                padding: 14px 25px;
+                font-size: 1.4rem;
+                min-width: 120px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .moving-button {
+                padding: 12px 20px;
+                font-size: 1.3rem;
+                min-width: 110px;
+            }
+        }
+        
+        #yesBtn {
+            background: linear-gradient(to right, #ff4d8d, #ff8e53);
+            color: white;
+            z-index: 5;
+        }
+        
+        #noBtn {
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: white;
+            z-index: 4;
+        }
+        
+        /* Romantic elements section */
+        .romantic-elements {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        
+        @media (max-width: 480px) {
+            .romantic-elements {
+                gap: 20px;
+                margin-top: 30px;
+            }
+        }
+        
+        .element {
+            font-size: 2.2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .element {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .element {
+                font-size: 1.8rem;
+            }
+        }
+        
+        .balloon {
+            color: #ff6b93;
+        }
+        
+        .rose {
+            color: #ff3333;
+        }
+        
+        .heart {
+            color: #ff4d8d;
+        }
+        
+        .footer-text {
+            margin-top: 35px;
+            color: #7a4a7c;
+            font-size: 1.2rem;
+            font-style: italic;
+            padding: 0 15px;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 480px) {
+            .footer-text {
+                font-size: 1.1rem;
+                margin-top: 25px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* Background decorations - fewer on mobile for performance */
+        .bg-heart, .bg-balloon, .bg-rose {
+            position: absolute;
+            font-size: 1.8rem;
+            z-index: 1;
+            animation: bounce 8s infinite;
+            pointer-events: none;
+            opacity: 0.25;
+        }
+        
+        .bg-heart {
+            color: #ff4d8d;
+        }
+        
+        .bg-balloon {
+            color: #ff6b93;
+            animation: float 10s infinite;
+        }
+        
+        .bg-rose {
+            color: #ff3333;
+            animation: float 12s infinite;
+        }
+        
+        /* Reduce number of background elements on mobile */
+        @media (max-width: 768px) {
+            .bg-heart, .bg-balloon, .bg-rose {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .bg-heart, .bg-balloon, .bg-rose {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Touch-friendly hover states for mobile */
+        @media (hover: none) and (pointer: coarse) {
+            .moving-button:active {
+                transform: scale(0.95);
+            }
+        }
+        
+        /* Landscape orientation adjustments */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .container {
+                padding: 15px;
+                margin: 5px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 10px;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+                margin-bottom: 20px;
+            }
+            
+            .buttons-container {
+                min-height: 120px;
+                margin: 20px 0;
+            }
+            
+            .moving-button {
+                padding: 12px 20px;
+                font-size: 1.3rem;
+            }
+            
+            .romantic-elements {
+                margin-top: 20px;
+                gap: 15px;
+            }
+            
+            .element {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Very small screens */
+        @media (max-width: 320px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .moving-button {
+                padding: 10px 18px;
+                font-size: 1.2rem;
+                min-width: 100px;
+            }
+        }
+        
+        /* Prevent text size adjustment on mobile */
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        /* Improve button touch targets for mobile */
+        button {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        
+        /* Mobile message popup styling */
+        .mobile-message {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            max-width: 250px;
+            text-align: center;
+            font-weight: bold;
+            color: #d63384;
+            border: 3px solid #ff6b93;
+            pointer-events: none;
+            animation: messageFloat 3s ease-out forwards;
+            font-size: 1.1rem;
+        }
+        
+        @keyframes messageFloat {
+            0% { 
+                opacity: 0;
+                transform: translateY(0) scale(0.8);
+            }
+            10% { 
+                opacity: 1;
+                transform: translateY(-10px) scale(1);
+            }
+            90% { 
+                opacity: 1;
+                transform: translateY(-50px) scale(1);
+            }
+            100% { 
+                opacity: 0;
+                transform: translateY(-60px) scale(0.9);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background decorations -->
+    <div id="bgDecorations"></div>
+    
+    <div class="container">
+        <h1>Will You Be My Valentine?</h1>
+        
+        <div class="heart-icon">
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <p class="message">
+            My dearest love, on this special day dedicated to romance, I want you to know how much you mean to me. 
+            You fill my life with joy, laughter, and endless love. Every moment with you is a treasure.
+        </p>
+        
+        <div class="buttons-container">
+            <!-- Buttons will be positioned by JavaScript -->
+        </div>
+        
+        <div class="romantic-elements">
+            <div class="element balloon">
+                <i class="fas fa-cloud"></i>
+            </div>
+            <div class="element rose">
+                <i class="fas fa-spa"></i>
+            </div>
+            <div class="element heart">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="element balloon">
+                <i class="fas fa-birthday-cake"></i>
+            </div>
+            <div class="element rose">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="element heart">
+                <i class="fas fa-gift"></i>
+            </div>
+        </div>
+        
+        <p class="footer-text">
+            No matter where you go, my love will always find you. Happy Valentine's Day, my sweetheart!
+        </p>
+    </div>
+
+    <script>
+        // Detect if device is mobile
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        
+        // Create background decorations (fewer on mobile for performance)
+        const bgDecorations = document.getElementById('bgDecorations');
+        const decorationTypes = ['bg-heart', 'bg-balloon', 'bg-rose'];
+        const decorationIcons = ['fas fa-heart', 'fas fa-cloud', 'fas fa-spa'];
+        
+        // Use fewer decorations on mobile devices
+        const decorationCount = isMobile ? 15 : 25;
+        
+        for (let i = 0; i < decorationCount; i++) {
+            const decoration = document.createElement('div');
+            const typeIndex = Math.floor(Math.random() * decorationTypes.length);
+            
+            decoration.className = decorationTypes[typeIndex];
+            decoration.innerHTML = `<i class="${decorationIcons[typeIndex]}"></i>`;
+            
+            // Random position
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            const size = isMobile ? (Math.random() * 1.2 + 0.8) : (Math.random() * 2 + 1);
+            const delay = Math.random() * 10;
+            
+            decoration.style.left = `${left}%`;
+            decoration.style.top = `${top}%`;
+            decoration.style.fontSize = `${size}rem`;
+            decoration.style.animationDelay = `${delay}s`;
+            
+            bgDecorations.appendChild(decoration);
+        }
+        
+        // Create the moving buttons
+        const buttonsContainer = document.querySelector('.buttons-container');
+        
+        // Create Yes button
+        const yesBtn = document.createElement('button');
+        yesBtn.id = 'yesBtn';
+        yesBtn.className = 'moving-button';
+        yesBtn.textContent = 'YES';
+        
+        // Create No button
+        const noBtn = document.createElement('button');
+        noBtn.id = 'noBtn';
+        noBtn.className = 'moving-button';
+        noBtn.textContent = 'NO';
+        
+        // Set initial positions based on screen size
+        function setInitialButtonPositions() {
+            const containerWidth = buttonsContainer.offsetWidth;
+            const containerHeight = buttonsContainer.offsetHeight;
+            
+            if (window.innerWidth <= 768) {
+                // Mobile layout - stack buttons vertically
+                yesBtn.style.left = '50%';
+                yesBtn.style.top = '30px';
+                yesBtn.style.transform = 'translateX(-50%)';
+                
+                noBtn.style.left = '50%';
+                noBtn.style.top = '100px';
+                noBtn.style.transform = 'translateX(-50%)';
+            } else {
+                // Desktop layout - side by side
+                yesBtn.style.left = '35%';
+                yesBtn.style.top = '40px';
+                yesBtn.style.transform = 'translateX(-50%)';
+                
+                noBtn.style.left = '65%';
+                noBtn.style.top = '40px';
+                noBtn.style.transform = 'translateX(-50%)';
+            }
+        }
+        
+        buttonsContainer.appendChild(yesBtn);
+        buttonsContainer.appendChild(noBtn);
+        
+        // Set initial positions
+        setInitialButtonPositions();
+        
+        // Update positions on window resize
+        window.addEventListener('resize', setInitialButtonPositions);
+        
+        // Button movement patterns for different screen sizes
+        const desktopMovePatterns = [
+            { left: '35%', top: '40px' },
+            { left: '60%', top: '20px' },
+            { left: '25%', top: '60px' },
+            { left: '45%', top: '80px' },
+            { left: '65%', top: '100px' },
+            { left: '30%', top: '110px' },
+            { left: '55%', top: '40px' },
+            { left: '40%', top: '20px' },
+            { left: '60%', top: '70px' },
+            { left: '35%', top: '90px' }
+        ];
+        
+        const mobileMovePatterns = [
+            { left: '50%', top: '30px' },
+            { left: '50%', top: '100px' },
+            { left: '30%', top: '60px' },
+            { left: '70%', top: '80px' },
+            { left: '50%', top: '120px' },
+            { left: '20%', top: '40px' },
+            { left: '80%', top: '90px' },
+            { left: '50%', top: '140px' },
+            { left: '40%', top: '70px' },
+            { left: '60%', top: '50px' }
+        ];
+        
+        let moveCounter = 0;
+        
+        // Function to move buttons in a pattern
+        function moveButtons() {
+            const isMobileView = window.innerWidth <= 768;
+            const movePatterns = isMobileView ? mobileMovePatterns : desktopMovePatterns;
+            
+            // Move the "NO" button according to pattern
+            const patternIndex = moveCounter % movePatterns.length;
+            const newPosition = movePatterns[patternIndex];
+            
+            noBtn.style.left = newPosition.left;
+            noBtn.style.top = newPosition.top;
+            noBtn.style.transform = 'translateX(-50%)';
+            
+            // Occasionally move the "YES" button slightly
+            if (moveCounter % 4 === 0) {
+                const currentTop = parseInt(yesBtn.style.top);
+                
+                // Move within container bounds
+                const randomTop = isMobileView 
+                    ? Math.max(20, Math.min(140, currentTop + (Math.random() * 40 - 20)))
+                    : Math.max(20, Math.min(120, currentTop + (Math.random() * 40 - 20)));
+                
+                yesBtn.style.top = `${randomTop}px`;
+                
+                // Add a little horizontal movement on desktop
+                if (!isMobileView) {
+                    const currentLeft = parseInt(yesBtn.style.left);
+                    const randomLeft = Math.max(20, Math.min(70, currentLeft + (Math.random() * 20 - 10)));
+                    yesBtn.style.left = `${randomLeft}%`;
+                }
+            }
+            
+            moveCounter++;
+            
+            // Change button colors occasionally for visual effect
+            if (moveCounter % 5 === 0) {
+                noBtn.style.background = `linear-gradient(to right, #${Math.floor(Math.random()*16777215).toString(16).padStart(6, '0')}, #${Math.floor(Math.random()*16777215).toString(16).padStart(6, '0')})`;
+            }
+            
+            if (moveCounter % 7 === 0) {
+                yesBtn.style.background = `linear-gradient(to right, #${Math.floor(Math.random()*16777215).toString(16).padStart(6, '0')}, #${Math.floor(Math.random()*16777215).toString(16).padStart(6, '0')})`;
+            }
+        }
+        
+        // Move buttons at different intervals based on device
+        const moveInterval = isMobile ? 2000 : 1500;
+        setInterval(moveButtons, moveInterval);
+        
+        // Initial button movement
+        moveButtons();
+        
+        // Romantic messages for popups
+        const messages = [
+            "My love for you is unstoppable!",
+            "You can't escape my affection!",
+            "Our love is meant to be!",
+            "You're the one for me!",
+            "My heart will always find you!",
+            "Love is in the air!",
+            "You complete me!",
+            "Forever and always!",
+            "You're my everything!",
+            "I love you endlessly!"
+        ];
+        
+        // Function to show a romantic message
+        function showMessage(x, y) {
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            // Create a floating message
+            const messageEl = document.createElement('div');
+            messageEl.textContent = randomMessage;
+            messageEl.className = 'mobile-message';
+            
+            // Position the message
+            messageEl.style.left = `${x}px`;
+            messageEl.style.top = `${y}px`;
+            messageEl.style.transform = 'translate(-50%, -50%)';
+            
+            document.body.appendChild(messageEl);
+            
+            // Remove message after animation
+            setTimeout(() => {
+                if (messageEl.parentNode) {
+                    messageEl.remove();
+                }
+            }, 3000);
+        }
+        
+        // Handle button interactions differently for touch devices
+        if (isMobile) {
+            // For mobile: use touch events
+            document.querySelectorAll('.moving-button').forEach(button => {
+                button.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    
+                    // Show message at touch location
+                    const touch = e.touches[0];
+                    showMessage(touch.clientX, touch.clientY);
+                    
+                    // Visual feedback
+                    button.style.transform = 'translateX(-50%) scale(0.9)';
+                    
+                    // Move button away
+                    const containerRect = buttonsContainer.getBoundingClientRect();
+                    const maxTop = containerRect.height - button.offsetHeight;
+                    const newTop = Math.min(maxTop, Math.max(20, Math.random() * maxTop));
+                    
+                    button.style.top = `${newTop}px`;
+                    
+                    if (button.id === 'noBtn') {
+                        // Move horizontally within container
+                        const maxLeft = 80;
+                        const minLeft = 20;
+                        const newLeft = minLeft + Math.random() * (maxLeft - minLeft);
+                        button.style.left = `${newLeft}%`;
+                    }
+                    
+                    // Return to normal after a delay
+                    setTimeout(() => {
+                        button.style.transform = 'translateX(-50%) scale(1)';
+                    }, 300);
+                });
+                
+                // Prevent context menu on long press
+                button.addEventListener('contextmenu', function(e) {
+                    e.preventDefault();
+                    return false;
+                });
+            });
+        } else {
+            // For desktop: use mouse events
+            document.querySelectorAll('.moving-button').forEach(button => {
+                button.addEventListener('mouseover', function(e) {
+                    // Calculate distance from cursor and move button away
+                    const rect = button.getBoundingClientRect();
+                    const buttonCenterX = rect.left + rect.width / 2;
+                    const buttonCenterY = rect.top + rect.height / 2;
+                    
+                    // Calculate direction away from cursor
+                    const dx = buttonCenterX - e.clientX;
+                    const dy = buttonCenterY - e.clientY;
+                    
+                    // Normalize the direction
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    const moveX = (dx / distance) * 40;
+                    const moveY = (dy / distance) * 40;
+                    
+                    // Calculate new position
+                    const currentLeft = parseFloat(button.style.left);
+                    const currentTop = parseFloat(button.style.top);
+                    
+                    // Apply movement
+                    if (button.id === 'noBtn') {
+                        const newLeft = currentLeft + (moveX / 8);
+                        const newTop = currentTop + (moveY / 2);
+                        
+                        button.style.left = Math.max(10, Math.min(80, newLeft)) + '%';
+                        button.style.top = Math.max(10, Math.min(120, newTop)) + 'px';
+                    }
+                });
+                
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Show message at click location
+                    showMessage(e.clientX, e.clientY);
+                    
+                    // Visual feedback
+                    button.style.transform = 'translateX(-50%) scale(0.9)';
+                    setTimeout(() => {
+                        button.style.transform = 'translateX(-50%) scale(1)';
+                    }, 300);
+                });
+            });
+        }
+        
+        // Make buttons truly unclickable by preventing default on all events
+        document.querySelectorAll('.moving-button').forEach(button => {
+            // Prevent any default behaviors
+            button.addEventListener('mousedown', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            });
+            
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            });
+        });
+        
+        // Handle orientation change
+        window.addEventListener('orientationchange', function() {
+            // Brief delay to allow orientation to complete
+            setTimeout(setInitialButtonPositions, 100);
+        });
+    </script>
+</body>
+</html>
